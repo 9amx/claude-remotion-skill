@@ -9,7 +9,7 @@
 #>
 param(
   [string]$Time = "02:30",
-  [string]$Root = $(if ($env:DAILY_ROOT) { $env:DAILY_ROOT } else { "D:\Faceless\daily" })
+  [string]$Root = $(if ($env:DAILY_ROOT) { $env:DAILY_ROOT } else { "E:\Faceless\daily" })
 )
 $ErrorActionPreference = "Stop"
 $script = Join-Path $env:USERPROFILE ".claude\skills\daily-shorts\scripts\run-daily.ps1"
