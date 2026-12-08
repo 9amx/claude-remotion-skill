@@ -19,7 +19,7 @@ package it for Shorts, and adds four gates. `<skill>` below means this skill's f
 
 | What | Where |
 |---|---|
-| Project folder for today | the working directory (e.g. `D:\Faceless\daily\2026-11-04`), a copy of the editor template with `node_modules` linked |
+| Project folder for today | the working directory (e.g. `E:\Faceless\daily\2026-11-04`), a copy of the editor template with `node_modules` linked |
 | History and results | `../history.json` (every Short made), `../performance.json` (what got views; refreshed by `yt-stats.mjs`) |
 | Mode | env `DAILY_MODE`: `approval` (default: upload **private**, the owner publishes) or `auto` (public at the next US peak slot) |
 | Voice | env `ELEVENLABS_VOICE_ID`, `ELEVENLABS_API_KEY` |

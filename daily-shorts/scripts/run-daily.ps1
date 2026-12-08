@@ -16,11 +16,16 @@
   DAILY_NOTIFY_URL (an ntfy.sh topic URL: a push to your phone when a run ends).
 #>
 param(
-  [string]$Root = $(if ($env:DAILY_ROOT) { $env:DAILY_ROOT } else { "D:\Faceless\daily" }),
+  [string]$Root = $(if ($env:DAILY_ROOT) { $env:DAILY_ROOT } else { "E:\Faceless\daily" }),
   [string]$Claude = "",
   [switch]$Force
 )
 $ErrorActionPreference = "Stop"
+
+# Keep every cache and temp file on the E: drive.
+foreach ($d in "E:\Faceless\cache\npm", "E:\Faceless\cache\pip", "E:\Faceless\cache\temp") { New-Item -ItemType Directory -Force -Path $d | Out-Null }
+$env:npm_config_cache = "E:\Faceless\cache\npm"; $env:PIP_CACHE_DIR = "E:\Faceless\cache\pip"
+$env:TEMP = "E:\Faceless\cache\temp"; $env:TMP = "E:\Faceless\cache\temp"
 
 $skills   = Join-Path $env:USERPROFILE ".claude\skills"
 $template = Join-Path $skills "faceless-video-editor\assets\template"

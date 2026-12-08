@@ -17,7 +17,7 @@ This guide covers a Windows laptop. The laptop has to be on, plugged in and sign
 ### 1. Install both skills
 In PowerShell:
 ```powershell
-cd D:\Faceless\claude-remotion-skill
+cd E:\Faceless\claude-remotion-skill
 git pull
 Copy-Item -Recurse -Force .\faceless-video-editor $env:USERPROFILE\.claude\skills\
 Copy-Item -Recurse -Force .\daily-shorts $env:USERPROFILE\.claude\skills\
@@ -45,7 +45,7 @@ After `setx`, close PowerShell and open a new one.
 ### 3. Connect YouTube (once)
 Follow `faceless-video-editor/references/youtube-upload.md` to create the Google Cloud OAuth client and save `client_secret.json`. Then sign in once from any project folder:
 ```powershell
-cd D:\Faceless\video1\project
+cd E:\Faceless\projects\video1\project
 node scripts/youtube.mjs --auth
 ```
 Until Google approves your API project (the "audit"), YouTube keeps API uploads private. You can still publish them by hand.
@@ -65,7 +65,7 @@ Each night the run takes its music and sound effects from your Epidemic Sound su
 - the cut and graphic sounds (whoosh, impact, riser, radar ping …)
 - quiet scene sound where it fits (wind, rain, airport hum)
 
-It saves everything it downloads into `D:\Faceless\daily\music\` and `D:\Faceless\daily\sfx\`, so the library grows. On a night Epidemic Sound can't be reached, the run uses those folders, and you get a push about it.
+It saves everything it downloads into `E:\Faceless\daily\music\` and `E:\Faceless\daily\sfx\`, so the library grows. On a night Epidemic Sound can't be reached, the run uses those folders, and you get a push about it.
 
 Set it up once:
 1. In claude.ai: **Settings → Connectors**. Connect **Epidemic Sound** and sign in. Use the same Claude account Claude Code uses on the laptop.
@@ -101,7 +101,7 @@ powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\daily-
 Start-ScheduledTask -TaskName "Faceless Daily Shorts"
 ```
 Follow it in either place:
-- the log: `D:\Faceless\daily\logs\<date>.log`
+- the log: `E:\Faceless\daily\logs\<date>.log`
 - the Studio website: the project appears with a live progress screen.
 
 A run takes about 1–3 hours.
@@ -140,7 +140,7 @@ A run takes about 1–3 hours.
 If a gate fails and can't be fixed, the Short is **held**, not uploaded, and you get the reason.
 
 ## Every morning
-For each day, look in `D:\Faceless\daily\<date>\`:
+For each day, look in `E:\Faceless\daily\<date>\`:
 - `build\daily-log.md`: what Claude picked and why, the sources, and every check it ran.
 - `build\daily-result.json`: one of these statuses:
   - `uploaded`: the video is on YouTube.

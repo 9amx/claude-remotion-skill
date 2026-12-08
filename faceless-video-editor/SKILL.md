@@ -285,8 +285,21 @@ is available in this session, or the user supplies files, use real sound:
 
 ## Step 3 - Set up, then pick the footage yourself
 
+**Everything runs on the E: drive.** This skill lives at `E:\Faceless\skills\faceless-video-editor`
+(the `~/.claude/skills` entry is only a junction). Every project folder goes in
+`E:\Faceless\projects\<video-name>` - never in the C: drive, the home folder or the
+current working directory. Before `npm install`, `pip install`, rendering or any
+script, point caches and temp files at E: in that same shell command:
+
+```powershell
+$env:npm_config_cache="E:\Faceless\cache\npm"; $env:PIP_CACHE_DIR="E:\Faceless\cache\pip"
+$env:TEMP="E:\Faceless\cache\temp"; $env:TMP="E:\Faceless\cache\temp"
+```
+(Bash: `export npm_config_cache=E:/Faceless/cache/npm PIP_CACHE_DIR=E:/Faceless/cache/pip TEMP=E:/Faceless/cache/temp TMP=E:/Faceless/cache/temp`.)
+A recording or script the user points to elsewhere is copied into the project folder on E:.
+
 ```bash
-cp -r <this-skill>/assets/template ./my-video && cd my-video
+cp -r E:/Faceless/skills/faceless-video-editor/assets/template E:/Faceless/projects/my-video && cd E:/Faceless/projects/my-video
 npm install
 pip install edge-tts            # free TTS; skip if using elevenlabs/openai/file
 # write project.json (Step 2); keys come from the user's environment:
@@ -487,7 +500,7 @@ property entrances, staggers, exits faster than entrances.
 
 ## Batch mode
 
-For N videos: one folder per video (`cp -r template video-01`), share
+For N videos: one folder per video under `E:\Faceless\projects` (`cp -r template E:/Faceless/projects/video-01`), share
 `node_modules` via a symlink, write each `project.json`, run `npm run auto` in each.
 Check every contact sheet - batch is where unwatched mistakes ship.
 For daily posting, give each project a `publishAt` a day apart and upload them all
